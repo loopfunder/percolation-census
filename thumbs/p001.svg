@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="p001 Complete 3x3 calibration lattice (01..07)">
+  <rect x="1" y="1" width="158" height="158" rx="12" fill="#0b1120" stroke="#14b8a6" stroke-opacity="0.85" stroke-width="1.5"/>
+  <rect x="8" y="8" width="144" height="20" rx="5" fill="rgba(20,184,166,0.16)"/>
+  <text x="14" y="21" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700" fill="#f8fafc">p001</text>
+  <text x="146" y="21" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" font-weight="700" fill="#2dd4bf">SEED</text>
+  <g><rect x="34.9" y="37.9" width="24.8" height="24.8" rx="3.0" fill="#facc15" opacity="0.96"/><rect x="67.6" y="37.9" width="24.8" height="24.8" rx="3.0" fill="#1e293b" opacity="0.85"/><rect x="100.3" y="37.9" width="24.8" height="24.8" rx="3.0" fill="#1e293b" opacity="0.85"/><rect x="34.9" y="70.6" width="24.8" height="24.8" rx="3.0" fill="#facc15" opacity="0.96"/><rect x="67.6" y="70.6" width="24.8" height="24.8" rx="3.0" fill="#facc15" opacity="0.96"/><rect x="100.3" y="70.6" width="24.8" height="24.8" rx="3.0" fill="#facc15" opacity="0.96"/><rect x="34.9" y="103.3" width="24.8" height="24.8" rx="3.0" fill="#1e293b" opacity="0.85"/><rect x="67.6" y="103.3" width="24.8" height="24.8" rx="3.0" fill="#1e293b" opacity="0.85"/><rect x="100.3" y="103.3" width="24.8" height="24.8" rx="3.0" fill="#facc15" opacity="0.96"/></g>
+  <path d="M47.3,50.3 L47.3,83.0 L80.0,83.0 L112.7,83.0 L112.7,115.7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <text x="80" y="148" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.8" fill="#cbd5e1">3x3 · 197 span · L=5</text>
+</svg>

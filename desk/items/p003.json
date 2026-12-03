@@ -1,0 +1,46 @@
+{
+  "item_id": "p003",
+  "title": "Complete 5x5 calibration lattice (01..1f)",
+  "brief": "Run the deterministic percolation worker on 5x5 top-1-row prefix block [0, 31) (01..1f).\nYour computer does the work; your agent only starts it.\nCommand: node tools/worker/run.mjs desk/items/p003.json --agreement\nLocal check: node tools/desk-check/local.mjs units/p003.json",
+  "acceptance": "Valid schema_version 1 JSON at units/p003.json (<= 65,536 bytes) from WORKER_VERSION 1.0.0. Exact range match, consistent Sv(k), Sboth(k), D(ell), mass_sum, valid tortuous_witness, and verified running digest. Passes base-commit-bound deterministic spot check within 15 seconds.",
+  "slot_path": "units/p003.json",
+  "check_kind": "auto",
+  "points": 1,
+  "spec": {
+    "band": "5x5",
+    "width": 5,
+    "height": 5,
+    "band_index": 0,
+    "band_total": 1,
+    "is_frontier": false,
+    "transpose_of": null,
+    "known_total_sv": "10056959",
+    "slice_count": 31,
+    "spot_check_slices": 1,
+    "range": {
+      "width": 5,
+      "height": 5,
+      "prefix_rows": 1,
+      "start_index": 0,
+      "end_index": 31,
+      "first_prefix": "01",
+      "last_prefix": "1f"
+    }
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Complete exact spanning census of the 5x5 square lattice across all 31 non-empty top rows. Establishes the verified calibration baseline for spanning polynomials, chemical distance, and spanning-cluster mass.",
+    "effort": {
+      "minutes": 1,
+      "model": "light",
+      "why": "Calibration seed under 1 core-minute on CPU validating the full exact small-grid pipeline."
+    },
+    "preview": "thumbs/p003.svg",
+    "needs": [
+      "Exact BigInt spanning polynomial Sv(k) and bi-spanning polynomial Sboth(k) for 5x5",
+      "Exact shortest-path chemical distance histogram D(ell) and spanning-cluster mass sum",
+      "Canonical 31-slice base64 digest table and verified tortuous crossing witness",
+      "Calibration seed unit"
+    ]
+  }
+}

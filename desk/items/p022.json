@@ -1,0 +1,47 @@
+{
+  "item_id": "p022",
+  "title": "6x6 census block 5 of 13 (1723..1c0c)",
+  "brief": "Run the deterministic percolation worker on 6x6 top-2-row prefix block [1076, 1333) (1723..1c0c).\nYour computer does the work; your agent only starts it.\nCommand: node tools/worker/run.mjs desk/items/p022.json --agreement\nLocal check: node tools/desk-check/local.mjs units/p022.json",
+  "acceptance": "Valid schema_version 1 JSON at units/p022.json (<= 65,536 bytes) from WORKER_VERSION 1.0.0. Exact range match, consistent Sv(k), Sboth(k), D(ell), mass_sum, valid tortuous_witness, and verified running digest. Passes base-commit-bound deterministic spot check within 15 seconds and 2-way blind agreement on the desk.",
+  "slot_path": "units/p022.json",
+  "check_kind": "auto",
+  "points": 1,
+  "spec": {
+    "band": "6x6",
+    "width": 6,
+    "height": 6,
+    "band_index": 4,
+    "band_total": 13,
+    "is_frontier": false,
+    "transpose_of": null,
+    "known_total_sv": "18287614751",
+    "slice_count": 64,
+    "spot_check_slices": 1,
+    "range": {
+      "width": 6,
+      "height": 6,
+      "prefix_rows": 2,
+      "start_index": 1076,
+      "end_index": 1333,
+      "first_prefix": "1723",
+      "last_prefix": "1c0c"
+    }
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Count every top-to-bottom and bi-spanning site configuration on the 6x6 lattice for top-2-row prefixes 1723 through 1c0c. Reproduces the known vertical spanning total block by block while recording exact chemical distance and cluster mass.",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "About 5 core-minutes on CPU across 64 deterministic slices; runs unattended on any laptop."
+    },
+    "preview": "thumbs/slot-p022.svg",
+    "needs": [
+      "Exact BigInt spanning polynomial Sv(k) and bi-spanning polynomial Sboth(k) for 6x6",
+      "Exact shortest-path chemical distance histogram D(ell) and spanning-cluster mass sum",
+      "Canonical 64-slice base64 digest table and verified tortuous crossing witness",
+      "Canonical --agreement bytes for 2-way blind agreement"
+    ]
+  },
+  "agree": 2
+}

@@ -1,0 +1,47 @@
+{
+  "item_id": "p135",
+  "title": "6x7 frontier block 56 of 58 (3d2037..3e1831)",
+  "brief": "Run the deterministic percolation worker on 6x7 top-3-row prefix block [159019, 161807) (3d2037..3e1831).\nYour computer does the work; your agent only starts it.\nCommand: node tools/worker/run.mjs desk/items/p135.json --agreement\nLocal check: node tools/desk-check/local.mjs units/p135.json",
+  "acceptance": "Valid schema_version 1 JSON at units/p135.json (<= 65,536 bytes) from WORKER_VERSION 1.0.0. Exact range match, consistent Sv(k), Sboth(k), D(ell), mass_sum, valid tortuous_witness, and verified running digest. Passes base-commit-bound deterministic spot check within 15 seconds and 2-way blind agreement on the desk.",
+  "slot_path": "units/p135.json",
+  "check_kind": "auto",
+  "points": 12,
+  "spec": {
+    "band": "6x7",
+    "width": 6,
+    "height": 7,
+    "band_index": 55,
+    "band_total": 58,
+    "is_frontier": true,
+    "transpose_of": "7x6",
+    "known_total_sv": "868972410929",
+    "slice_count": 512,
+    "spot_check_slices": 1,
+    "range": {
+      "width": 6,
+      "height": 7,
+      "prefix_rows": 3,
+      "start_index": 159019,
+      "end_index": 161807,
+      "first_prefix": "3d2037",
+      "last_prefix": "3e1831"
+    }
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Count every top-to-bottom and bi-spanning site configuration on the 6x7 frontier lattice for top-3-row prefixes 3d2037 through 3e1831. Contributes exact polynomial coefficients, shortest-path lengths, and the most tortuous crossing witness in this block.",
+    "effort": {
+      "minutes": 60,
+      "model": "standard",
+      "why": "About 60 core-minutes (1 core-hour) on CPU across 512 deterministic slices; resumable via checkpoint."
+    },
+    "preview": "thumbs/slot-p135.svg",
+    "needs": [
+      "Exact BigInt spanning polynomial Sv(k) and bi-spanning polynomial Sboth(k) for 6x7",
+      "Exact shortest-path chemical distance histogram D(ell) and spanning-cluster mass sum",
+      "Canonical 512-slice base64 digest table and verified tortuous crossing witness",
+      "Canonical --agreement bytes for 2-way blind agreement"
+    ]
+  },
+  "agree": 2
+}

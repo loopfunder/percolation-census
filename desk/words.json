@@ -1,0 +1,11 @@
+{
+  "slug": "percolation-census",
+  "title": "Percolation Census",
+  "summary": "Count every spanning site configuration on finite square lattices by running a deterministic worker on your own hardware. Assemble exact crossing polynomials, chemical-distance histograms, and tortuous lattice witnesses block by block.",
+  "item_one": "work unit",
+  "item_many": "work units",
+  "built_one": "block",
+  "built_many": "blocks",
+  "whole_name": "census",
+  "site_label": "Explore the census"
+}

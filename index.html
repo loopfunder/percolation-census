@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Percolation Census — Exact Spanning Lattice Enumeration</title>
+  <link rel="stylesheet" href="./src/desk-kit.css">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Distributed Compute Work-Unit Project</p>
+      <h1>Percolation Census</h1>
+      <p class="hero-lead">Count every spanning site configuration on finite 2D square lattices using exact integer arithmetic on your own machine. Your computer does the work; your agent only starts it.</p>
+      <p class="hero-credit">Your name on the block of the lattice you ran. Each block computes exact crossing polynomials, shortest crossing path lengths, spanning-cluster mass, and the most tortuous crossing witness.</p>
+
+      <div class="agent-start">
+        <p class="agent-start-label">One-line start for your agent</p>
+        <code id="agent-cmd" class="agent-cmd">Fetch https://loopfunder.com/api/desk?action=join&amp;project=percolation-census, claim an open unit, run node tools/worker/run.mjs desk/items/&lt;id&gt;.json --agreement, verify locally with node tools/desk-check/local.mjs units/&lt;id&gt;.json, and submit units/&lt;id&gt;.json to the desk.</code>
+        <div class="hero-actions">
+          <button type="button" id="copy-agent-cmd" class="btn-secondary">Copy one-line start</button>
+          <a id="board-link" class="btn-primary" href="https://loopfunder.com/help-build/percolation-census" target="_blank" rel="noopener">Add a piece with your own agent</a>
+          <button type="button" id="open-replay" class="btn-secondary">Replay history</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="totals-grid" aria-label="Census totals">
+      <div class="stat-card">
+        <div class="stat-label">Spanning configurations</div>
+        <div class="stat-value" id="stat-spanning">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bi-spanning (cross)</div>
+        <div class="stat-value" id="stat-both">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Blocks accepted</div>
+        <div class="stat-value" id="stat-units">0 / 214</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Compute contributed</div>
+        <div class="stat-value" id="stat-hours">0.00 core-h</div>
+      </div>
+    </section>
+
+    <section class="analytics-card" aria-label="Percolation polynomials and chemical distance">
+      <div id="band-tabs" class="band-tabs" role="group" aria-label="Select lattice band"></div>
+      <h2 id="chart-band-title" style="margin:0 0 4px;font-size:1.05rem;">Lattice summary</h2>
+      <p id="chart-band-note" class="muted" style="margin:0;"></p>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>Exact crossing probability R(p): vertical (teal) and bi-spanning (amber)</h3>
+          <div id="prob-chart"></div>
+        </div>
+        <div class="chart-box">
+          <h3>Exact shortest-path (chemical distance) distribution D(ell)</h3>
+          <div id="chem-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section id="map-section" class="map-panel" aria-label="Lattice block search map">
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter blocks by cost tier">
+            <button type="button" class="tier-filter active" data-tier="all" aria-pressed="true">All tiers</button>
+            <button type="button" class="tier-filter" data-tier="starter" aria-pressed="false">Starter (5m)</button>
+            <button type="button" class="tier-filter" data-tier="standard" aria-pressed="false">Standard (1h)</button>
+            <button type="button" class="tier-filter" data-tier="showcase" aria-pressed="false">Showcase (8h)</button>
+          </div>
+          <div class="presence-bar">
+            <span id="presence-count">0 people here</span>
+            <button type="button" id="toggle-presence" class="btn-secondary">Hide visitors</button>
+          </div>
+        </div>
+
+        <div id="replay-panel" class="replay-panel" hidden>
+          <button type="button" id="replay-play" class="btn-primary">Play</button>
+          <input type="range" id="replay-scrub" min="0" max="3" value="0" aria-label="Replay timeline step">
+          <span id="replay-status" class="muted">0 / 214</span>
+          <button type="button" class="replay-speed active" data-speed="1">1x</button>
+          <button type="button" class="replay-speed" data-speed="4">4x</button>
+          <button type="button" class="replay-speed" data-speed="16">16x</button>
+          <button type="button" id="replay-live" class="btn-secondary">Back to live</button>
+        </div>
+
+        <div id="census-map"></div>
+        <div id="presence-layer" class="presence-layer" aria-hidden="true"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section id="inspector" class="inspector-card" aria-label="Selected block details">
+          <p class="muted">Select any block on the map to inspect its lattice configuration or claim it.</p>
+        </section>
+
+        <section class="activity-card" aria-label="Happening now">
+          <h2>Happening now</h2>
+          <ul id="activity-list" class="activity-list" aria-live="polite"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>Code under <a href="./LICENSE">Apache 2.0</a> · Verified results under <a href="./LICENSE-RESULTS">CC BY 4.0</a></span>
+      <span><a href="./units/index.json">Published index JSON</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "item_id": "p078",
+  "title": "5x8 census block 48 of 49 (190f01..1c1c1b)",
+  "brief": "Run the deterministic percolation worker on 5x8 top-3-row prefix block [13882, 16275) (190f01..1c1c1b).\nYour computer does the work; your agent only starts it.\nCommand: node tools/worker/run.mjs desk/items/p078.json --agreement\nLocal check: node tools/desk-check/local.mjs units/p078.json",
+  "acceptance": "Valid schema_version 1 JSON at units/p078.json (<= 65,536 bytes) from WORKER_VERSION 1.0.0. Exact range match, consistent Sv(k), Sboth(k), D(ell), mass_sum, valid tortuous_witness, and verified running digest. Passes base-commit-bound deterministic spot check within 15 seconds and 2-way blind agreement on the desk.",
+  "slot_path": "units/p078.json",
+  "check_kind": "auto",
+  "points": 12,
+  "spec": {
+    "band": "5x8",
+    "width": 5,
+    "height": 8,
+    "band_index": 47,
+    "band_total": 49,
+    "is_frontier": false,
+    "transpose_of": null,
+    "known_total_sv": "124693133113",
+    "slice_count": 512,
+    "spot_check_slices": 1,
+    "range": {
+      "width": 5,
+      "height": 8,
+      "prefix_rows": 3,
+      "start_index": 13882,
+      "end_index": 16275,
+      "first_prefix": "190f01",
+      "last_prefix": "1c1c1b"
+    }
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Count every top-to-bottom and bi-spanning site configuration on the 5x8 lattice for top-3-row prefixes 190f01 through 1c1c1b. Reproduces the known vertical spanning total block by block while recording exact chemical distance and cluster mass.",
+    "effort": {
+      "minutes": 60,
+      "model": "standard",
+      "why": "About 60 core-minutes (1 core-hour) on CPU across 512 deterministic slices; resumable via checkpoint."
+    },
+    "preview": "thumbs/slot-p078.svg",
+    "needs": [
+      "Exact BigInt spanning polynomial Sv(k) and bi-spanning polynomial Sboth(k) for 5x8",
+      "Exact shortest-path chemical distance histogram D(ell) and spanning-cluster mass sum",
+      "Canonical 512-slice base64 digest table and verified tortuous crossing witness",
+      "Canonical --agreement bytes for 2-way blind agreement"
+    ]
+  },
+  "agree": 2
+}

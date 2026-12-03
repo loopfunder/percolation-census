@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "unit_id": "p001",
+  "worker_version": "1.0.0",
+  "range": {
+    "width": 3,
+    "height": 3,
+    "prefix_rows": 1,
+    "start_index": 0,
+    "end_index": 7,
+    "first_prefix": "01",
+    "last_prefix": "07"
+  },
+  "result": {
+    "width": 3,
+    "height": 3,
+    "sites": 9,
+    "prefix_count": 7,
+    "spanning_configs": "197",
+    "both_spanning_configs": "123",
+    "mass_sum": "1063",
+    "min_chemical_distance": 3,
+    "max_chemical_distance": 5,
+    "tortuous_witness": "010704",
+    "sv_by_k": [
+      "0",
+      "0",
+      "0",
+      "3",
+      "22",
+      "59",
+      "67",
+      "36",
+      "9",
+      "1"
+    ],
+    "sboth_by_k": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "25",
+      "52",
+      "36",
+      "9",
+      "1"
+    ],
+    "chem_dist_by_ell": [
+      "0",
+      "0",
+      "0",
+      "169",
+      "26",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "digest": "3341ac8e0d5ed868053d739866126f8ec6f8620af4de35ac5f3db1238b4d7bdd",
+  "slice_digests": "XAdH0Nob4aEGx6QoKIsch90zsTPmV8NkdxqKVegSnRMuJZKuZ9ie1UfQrZG/IyOTDSU8/wGn1Zo=",
+  "measured": {
+    "wall_seconds": 2.906,
+    "core_seconds": 0.276,
+    "threads": 4
+  }
+}

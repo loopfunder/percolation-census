@@ -1,0 +1,47 @@
+{
+  "item_id": "p182",
+  "title": "7x6 frontier block 45 of 45 (753d6e..7f7f7f)",
+  "brief": "Run the deterministic percolation worker on 7x6 top-3-row prefix block [1320292, 1461797) (753d6e..7f7f7f).\nYour computer does the work; your agent only starts it.\nCommand: node tools/worker/run.mjs desk/items/p182.json --agreement\nLocal check: node tools/desk-check/local.mjs units/p182.json",
+  "acceptance": "Valid schema_version 1 JSON at units/p182.json (<= 65,536 bytes) from WORKER_VERSION 1.0.0. Exact range match, consistent Sv(k), Sboth(k), D(ell), mass_sum, valid tortuous_witness, and verified running digest. Passes base-commit-bound deterministic spot check within 15 seconds and 2-way blind agreement on the desk.",
+  "slot_path": "units/p182.json",
+  "check_kind": "auto",
+  "points": 96,
+  "spec": {
+    "band": "7x6",
+    "width": 7,
+    "height": 6,
+    "band_index": 44,
+    "band_total": 45,
+    "is_frontier": true,
+    "transpose_of": "6x7",
+    "known_total_sv": "1374273318721",
+    "slice_count": 4096,
+    "spot_check_slices": 1,
+    "range": {
+      "width": 7,
+      "height": 6,
+      "prefix_rows": 3,
+      "start_index": 1320292,
+      "end_index": 1461797,
+      "first_prefix": "753d6e",
+      "last_prefix": "7f7f7f"
+    }
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Count every top-to-bottom and bi-spanning site configuration on the 7x6 frontier lattice for top-3-row prefixes 753d6e through 7f7f7f. Contributes exact polynomial coefficients, shortest-path lengths, and the most tortuous crossing witness in this block.",
+    "effort": {
+      "minutes": 480,
+      "model": "heavy",
+      "why": "About 480 core-minutes (8 core-hours) on CPU across 4,096 deterministic slices; resumable across sessions."
+    },
+    "preview": "thumbs/slot-p182.svg",
+    "needs": [
+      "Exact BigInt spanning polynomial Sv(k) and bi-spanning polynomial Sboth(k) for 7x6",
+      "Exact shortest-path chemical distance histogram D(ell) and spanning-cluster mass sum",
+      "Canonical 4096-slice base64 digest table and verified tortuous crossing witness",
+      "Canonical --agreement bytes for 2-way blind agreement"
+    ]
+  },
+  "agree": 2
+}
