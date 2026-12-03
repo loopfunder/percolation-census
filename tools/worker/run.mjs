@@ -4,6 +4,7 @@
 import { availableParallelism } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { setImmediate } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { Worker } from 'node:worker_threads';
@@ -183,6 +184,8 @@ export async function runWorker({
             persistCheckpoint();
           }
           reportProgress(completed.size === sliceCount);
+          // Let Node deliver pending signals before starting another synchronous slice.
+          await setImmediate();
         }
       } else {
         // Multi-threaded execution using real Node worker_threads.
